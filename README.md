@@ -1,4 +1,4 @@
-# Flask Student Management Portal — Trainer Demo
+# Flask Student Management Portal —  Demo
 Small Flask + SQLite application for teaching Git, Docker, GitHub Actions CI, deployment and troubleshooting.
 
 ## Run locally
