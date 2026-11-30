@@ -1,2 +1,83 @@
-<h1>Cloud DevOps Student Portal</h1>
-<p>Deployed automatically using GitHub Actions and Docker on AWS EC2</p>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloud DevOps Student Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1>Cloud DevOps Student Portal</h1>
+        <p>Deployed automatically using GitHub Actions and Docker on AWS EC2</p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            Add New Student
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/students">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <input type="text" name="name" class="form-control"
+                               placeholder="Student Name" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="email" name="email" class="form-control"
+                               placeholder="Email Address" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <input type="text" name="course" class="form-control"
+                               placeholder="Course" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success mt-3">
+                    Add Student
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            Student Records
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
