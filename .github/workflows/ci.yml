@@ -39,11 +39,34 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd /home/ubuntu/Py_FullStack_Flask
-            git pull origin main
+            set -e
+
+            REPO_DIR="$HOME/Py_FullStack_Flask"
+            REPO_URL="https://github.com/dr-venkata/Py_FullStack_Flask.git"
+
+            if [ -d "$REPO_DIR/.git" ]; then
+              echo "Repository exists. Pulling latest changes..."
+              cd "$REPO_DIR"
+              git pull origin main
+            else
+              echo "Repository not found. Cloning..."
+              git clone "$REPO_URL" "$REPO_DIR"
+              cd "$REPO_DIR"
+            fi
+
+            echo "Building Docker image..."
             sudo docker build -t student-portal:latest .
+
+            echo "Removing old container..."
             sudo docker stop student-portal || true
             sudo docker rm student-portal || true
+
+            echo "Starting new container..."
             sudo docker run -d --name student-portal -p 5000:5000 student-portal:latest
+
             sleep 5
+
+            echo "Checking application health..."
             curl -f http://localhost:5000/health
+
+            echo "Deployment successful!"
